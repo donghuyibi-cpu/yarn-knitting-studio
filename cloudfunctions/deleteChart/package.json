@@ -1,0 +1,9 @@
+{
+  "name": "deleteChart",
+  "version": "1.0.0",
+  "description": "删除指定图解记录及关联云存储文件",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

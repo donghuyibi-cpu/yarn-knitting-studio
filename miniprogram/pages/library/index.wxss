@@ -1,0 +1,312 @@
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  border: 1rpx solid var(--border);
+  box-shadow: 0 2rpx 8rpx rgba(43, 39, 36, 0.04);
+}
+
+.sync-pill.local {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.sync-pill.cloud {
+  background: var(--accent-sage-soft);
+  color: var(--accent-sage);
+  border-color: rgba(103, 127, 114, 0.35);
+}
+
+.sync-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sync-refresh {
+  margin-left: 4rpx;
+  padding-left: 10rpx;
+  border-left: 1rpx solid var(--border);
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.chart-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-item {
+  padding: 26rpx 28rpx;
+}
+
+.item-body {
+  display: flex;
+  gap: 22rpx;
+  align-items: stretch;
+}
+
+/* 相框质感微型预览 */
+.thumb-frame {
+  width: 132rpx;
+  height: 132rpx;
+  padding: 6rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  border: 1rpx solid var(--border);
+  box-shadow: 0 6rpx 16rpx rgba(43, 39, 36, 0.06);
+  flex-shrink: 0;
+}
+
+.thumb-box {
+  width: 100%;
+  height: 100%;
+  border-radius: 18rpx;
+  overflow: hidden;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-grid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-grid-row {
+  flex: 1;
+  display: flex;
+}
+
+.mini-grid-cell {
+  flex: 1;
+}
+
+.mini-symbols {
+  width: 100%;
+  height: 100%;
+  padding: 12rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  background: var(--accent-sage-soft);
+}
+
+.mini-sym {
+  font-size: 25rpx;
+  font-weight: 700;
+  color: var(--accent-sage);
+}
+
+.item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.item-badges {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  line-height: 26rpx;
+  height: 36rpx;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.badge-brand {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+.badge-sage {
+  background: var(--accent-sage-soft);
+  color: var(--accent-sage);
+}
+
+.badge-muted {
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+}
+
+.sync-tag {
+  font-size: 20rpx;
+  color: var(--text-muted);
+}
+
+.item-title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 6rpx;
+}
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.meta-progress {
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #547796 0%, #3E5C76 100%);
+  border-radius: 999rpx;
+}
+
+.item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-subtle);
+}
+
+.item-time {
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.action-btns {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.text-btn {
+  font-size: 23rpx;
+  font-weight: 500;
+}
+
+.text-btn.danger {
+  color: var(--danger);
+}
+
+.go-btn {
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+/* 精致空状态图解本插画 */
+.empty-box {
+  text-align: center;
+  padding: 72rpx 36rpx;
+}
+
+.empty-illustration {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.ei-book {
+  position: relative;
+  width: 112rpx;
+  height: 128rpx;
+  border-radius: 18rpx;
+  background: var(--brand-soft);
+  border: 3rpx solid var(--brand);
+  box-shadow: 0 10rpx 24rpx rgba(62, 92, 118, 0.16);
+  display: flex;
+  align-items: center;
+  padding-left: 28rpx;
+  padding-right: 18rpx;
+}
+
+.ei-spine {
+  position: absolute;
+  left: 16rpx;
+  top: 0;
+  bottom: 0;
+  width: 3rpx;
+  background: rgba(62, 92, 118, 0.45);
+}
+
+.ei-lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.ei-line {
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: var(--brand);
+  opacity: 0.65;
+}
+
+.ei-line.l2 {
+  width: 72%;
+}
+
+.ei-line.l3 {
+  width: 85%;
+  opacity: 0.4;
+}
+
+.empty-title {
+  font-size: 31rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 36rpx;
+  line-height: 1.55;
+}
+
+.empty-btns {
+  display: flex;
+  gap: 16rpx;
+}

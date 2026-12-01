@@ -1,0 +1,298 @@
+<view class="page-wrap">
+  <!-- 通透杂志风 Hero 封头 -->
+  <view class="hero-banner">
+    <view class="hero-left">
+      <view class="hero-kicker">COLORWORK STUDIO</view>
+      <view class="hero-title">提花图解工坊</view>
+      <view class="hero-sub">智能简化噪点 · 自动净化背景 · 点图修色</view>
+    </view>
+    <view class="hero-right">
+      <view class="hero-emblem">
+        <view class="emblem-cell c1"></view>
+        <view class="emblem-cell c2"></view>
+        <view class="emblem-cell c3"></view>
+        <view class="emblem-cell c4"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 01. 上传图片工作台 -->
+  <view class="card">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-num">01</view>
+        <view>
+          <view class="section-title">选择提花原图</view>
+          <view class="section-sub">实拍照片、表情包或插画均可自动规整色块</view>
+        </view>
+      </view>
+      <view wx:if="{{imgInfo}}" class="meta-chip num-tabular">
+        {{imgInfo.width}}×{{imgInfo.height}}
+      </view>
+    </view>
+
+    <view class="upload-stage">
+      <view class="preview-box {{imagePath ? 'has-img' : ''}}" bindtap="onChooseImage">
+        <image wx:if="{{imagePath}}" src="{{imagePath}}" mode="aspectFit" class="preview-img" />
+        <view wx:else class="upload-placeholder">
+          <view class="upload-circle">＋</view>
+          <text class="upload-tip">选择原图</text>
+        </view>
+      </view>
+
+      <view class="upload-actions">
+        <button class="btn-secondary upload-main-btn" bindtap="onChooseImage">相册 / 拍照选图</button>
+        <view class="demo-row">
+          <view wx:if="{{imagePath}}" class="demo-chip crop-chip" bindtap="onCropImage">✂ 裁剪区域</view>
+          <view class="demo-chip" bindtap="onUseSample" data-sample="heart">
+            <text class="dot-pair heart"></text>
+            <text>红心示例</text>
+          </view>
+          <view class="demo-chip" bindtap="onUseSample" data-sample="snowflake">
+            <text class="dot-pair snow"></text>
+            <text>雪花示例</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 02. 编织规格设定 -->
+  <view class="card">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-num">02</view>
+        <view>
+          <view class="section-title">画面简化与编织规格</view>
+          <view class="section-sub">自动过滤复杂光影碎块，生成好织的干净色块</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 新增：画面简化模式 2x2 卡片 -->
+    <view class="sub-label">图案简化模式</view>
+    <view class="simplify-grid mb-14">
+      <view
+        wx:for="{{simplifyOptions}}"
+        wx:key="id"
+        class="simplify-card {{simplifyMode === item.id ? 'active' : ''}}"
+        bindtap="onSimplifyModeChange"
+        data-mode="{{item.id}}"
+      >
+        <view class="simplify-top">
+          <text class="simplify-title">{{item.title}}</text>
+          <text class="simplify-tag">{{item.tag}}</text>
+        </view>
+        <view class="simplify-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <!-- 新增：智能边缘背景净化开关条 -->
+    <view class="bg-clean-bar mb-18 {{cleanBackground ? 'on' : ''}}" bindtap="onToggleCleanBg">
+      <view class="bg-clean-left">
+        <view class="bg-clean-title">智能净化外围杂色背景</view>
+        <view class="bg-clean-sub">将四周桌面/墙面阴影合并为纯底色，集中配色给主体</view>
+      </view>
+      <view class="bg-clean-pill {{cleanBackground ? 'on' : ''}}">
+        {{cleanBackground ? '已开启 ✓' : '已关闭'}}
+      </view>
+    </view>
+
+    <view class="segmented mb-18">
+      <view class="seg-item {{sizeMode === 'stitches' ? 'active' : ''}}" bindtap="onSizeModeChange" data-mode="stitches">
+        按针数 × 行数
+      </view>
+      <view class="seg-item {{sizeMode === 'cm' ? 'active' : ''}}" bindtap="onSizeModeChange" data-mode="cm">
+        按成品尺寸 (cm)
+      </view>
+    </view>
+
+    <view class="form-grid mb-18" wx:if="{{sizeMode === 'stitches'}}">
+      <view class="field">
+        <text class="field-label">目标宽度</text>
+        <view class="input-box">
+          <input class="input-inner" type="number" value="{{targetCols}}" bindinput="onInputField" data-key="targetCols" placeholder="48" />
+          <text class="input-unit">针</text>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">目标行数（留空自动）</text>
+        <view class="input-box">
+          <input class="input-inner" type="number" value="{{targetRows}}" bindinput="onInputField" data-key="targetRows" placeholder="按密度推算" />
+          <text class="input-unit">行</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-grid mb-18" wx:else>
+      <view class="field">
+        <text class="field-label">成品宽度</text>
+        <view class="input-box">
+          <input class="input-inner" type="digit" value="{{targetWidthCm}}" bindinput="onInputField" data-key="targetWidthCm" placeholder="24" />
+          <text class="input-unit">cm</text>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">成品高度（留空自动）</text>
+        <view class="input-box">
+          <input class="input-inner" type="digit" value="{{targetHeightCm}}" bindinput="onInputField" data-key="targetHeightCm" placeholder="按比例" />
+          <text class="input-unit">cm</text>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{simplifyMode !== 'silhouette'}}">
+      <view class="sub-label">毛线配色数量</view>
+      <view class="color-count-grid mb-18">
+        <view
+          wx:for="{{colorCountOptions}}"
+          wx:key="*this"
+          class="color-count-item num-tabular {{colorCount === item ? 'active' : ''}}"
+          bindtap="onPickColorCount"
+          data-count="{{item}}"
+        >
+          <text class="cc-num">{{item}}</text>
+          <text class="cc-unit">色</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="notice-sage mb-18">
+      双色剪影模式已自动锁定为 2 色高对比配色，复杂实拍图也能织出利落轮廓。
+    </view>
+
+    <view class="sub-label">编织方式</view>
+    <view class="segmented">
+      <view class="seg-item {{knittingMode === 'round' ? 'active' : ''}}" bindtap="onKnittingModeChange" data-mode="round">
+        圈织（从右向左）
+      </view>
+      <view class="seg-item {{knittingMode === 'flat' ? 'active' : ''}}" bindtap="onKnittingModeChange" data-mode="flat">
+        片织（正反交替）
+      </view>
+    </view>
+
+    <!-- 可折叠高级参数 -->
+    <view class="collapse-bar" bindtap="toggleAdvanced">
+      <view class="collapse-left">
+        <view class="collapse-title">织片密度与高级细节</view>
+        <view class="collapse-summary num-tabular">
+          10cm密度 {{gaugeStitches || 20}}×{{gaugeRows || 26}}{{simplifyMode === 'detail' ? (' · ' + (quantizeMode === 'crisp' ? '清晰边缘' : '照片过渡')) : ''}} · {{despeckle ? '去单针杂点' : '保留单点'}}
+        </view>
+      </view>
+      <text class="collapse-arrow">{{showAdvanced ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+
+    <view wx:if="{{showAdvanced}}" class="collapse-body">
+      <view class="form-grid mb-18">
+        <view class="field">
+          <text class="field-label">10cm 横向针密</text>
+          <view class="input-box">
+            <input class="input-inner" type="number" value="{{gaugeStitches}}" bindinput="onInputField" data-key="gaugeStitches" />
+            <text class="input-unit">针</text>
+          </view>
+        </view>
+        <view class="field">
+          <text class="field-label">10cm 纵向行密</text>
+          <view class="input-box">
+            <input class="input-inner" type="number" value="{{gaugeRows}}" bindinput="onInputField" data-key="gaugeRows" />
+            <text class="input-unit">行</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-grid">
+        <view class="field" wx:if="{{simplifyMode === 'detail'}}">
+          <text class="field-label">像素化采样</text>
+          <view class="pill-group">
+            <view class="pill {{quantizeMode === 'crisp' ? 'active' : ''}}" bindtap="onQuantizeChange" data-mode="crisp">清晰边缘</view>
+            <view class="pill {{quantizeMode === 'dither' ? 'active' : ''}}" bindtap="onQuantizeChange" data-mode="dither">照片抖动</view>
+          </view>
+        </view>
+        <view class="field">
+          <text class="field-label">单针孤立点过滤</text>
+          <view class="pill-group">
+            <view class="pill {{despeckle ? 'active' : ''}}" bindtap="onDespeckleChange" data-val="1">自动过滤</view>
+            <view class="pill {{!despeckle ? 'active' : ''}}" bindtap="onDespeckleChange" data-val="0">保留原始</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary mt-20" loading="{{generating}}" bindtap="onGenerate">
+      {{generating ? '正在简化画面并生成...' : '生成棒针提花图解'}}
+    </button>
+  </view>
+
+  <!-- 03. 结果展示与编辑区 -->
+  <view class="card" wx:if="{{chart}}">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-num">03</view>
+        <view>
+          <view class="section-title">提花图解预览</view>
+          <view class="section-sub num-tabular">
+            {{chart.cols}}针 × {{chart.rows}}行 · 约 {{chart.widthCm}}×{{chart.heightCm}}cm
+          </view>
+        </view>
+      </view>
+      <view class="edit-toggle {{editable ? 'on' : ''}}" bindtap="toggleEditMode">
+        {{editable ? '✓ 画笔改色中' : '点图修色'}}
+      </view>
+    </view>
+
+    <chart-viewer
+      chart="{{chart}}"
+      editable="{{editable}}"
+      realProportion="{{realProportion}}"
+      bind:celltap="onCellTap"
+      bind:proportionchange="onProportionChange"
+    />
+
+    <!-- 毛线色卡清单 -->
+    <view class="palette-section">
+      <view class="sub-label">
+        毛线色卡清单{{editable ? ' · 轻点色卡切换画笔' : ''}}
+      </view>
+      <view class="palette-list">
+        <view
+          wx:for="{{chart.palette}}"
+          wx:key="index"
+          class="palette-item {{editable && activeColorIndex === item.index ? 'selected' : ''}}"
+          bindtap="onSelectBrushColor"
+          data-index="{{item.index}}"
+        >
+          <view class="swatch-box" style="background: {{item.hex}};">
+            <text class="swatch-symbol">{{item.symbol}}</text>
+          </view>
+          <view class="swatch-info">
+            <view class="swatch-top">
+              <text class="swatch-role">{{item.role}}</text>
+              <text class="swatch-pct num-tabular">{{item.ratioPercent}}%</text>
+            </view>
+            <view class="swatch-bar">
+              <view class="swatch-bar-fill" style="width: {{item.ratioPercent}}%; background: {{item.hex}};"></view>
+            </view>
+            <view class="swatch-count num-tabular">{{item.count}} 针 · {{item.hex}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 浮线长度提醒 -->
+    <view wx:if="{{chart.floatReport.warningRowCount > 0}}" class="notice-warn mt-16">
+      ⚠️ 有 {{chart.floatReport.warningRowCount}} 行单色连续超过 {{chart.floatReport.threshold}} 针（最长 {{chart.floatReport.maxObservedSpan}} 针），织到这些行建议背面绞线/压线。
+    </view>
+    <view wx:else class="notice-sage mt-16">
+      ✓ 浮线跨度均 ≤ {{chart.floatReport.threshold}} 针，背面走线匀称好织。
+    </view>
+
+    <!-- 标题与保存导出 -->
+    <view class="title-row mt-20">
+      <input class="field-input flex-1" value="{{chartTitle}}" bindinput="onTitleInput" placeholder="为这张图解起个名字" />
+    </view>
+    <view class="action-bar mt-16">
+      <button class="btn-secondary flex-1" bindtap="onSaveChart">存图解库</button>
+      <button class="btn-ghost flex-1" bindtap="onExportAlbum">导出长图</button>
+      <button class="btn-primary flex-1" bindtap="onOpenViewer">去读图</button>
+    </view>
+  </view>
+</view>

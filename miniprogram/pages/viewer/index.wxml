@@ -1,0 +1,64 @@
+<view class="viewer-page" wx:if="{{record}}">
+  <!-- 质感摘要顶卡 -->
+  <view class="top-card">
+    <view class="top-info">
+      <view class="top-title-row">
+        <view class="top-dot {{record.type === 'colorwork' ? 'brand' : 'sage'}}"></view>
+        <view class="top-title">{{record.title}}</view>
+      </view>
+      <view class="top-meta num-tabular">
+        {{record.type === 'colorwork' ? '提花图解' : '花样图解'}} · {{record.cols}}针×{{record.rows}}行 · {{record.knittingMode === 'round' ? '圈织' : '片织'}}
+      </view>
+    </view>
+    <view class="top-actions">
+      <view wx:if="{{!record.id}}" class="top-chip primary" bindtap="onSaveRecord">保存</view>
+      <view class="top-chip" bindtap="onExportAlbum">导出长图</view>
+    </view>
+  </view>
+
+  <!-- 大画布交互区（默认开启读图遮罩尺） -->
+  <view class="card canvas-card">
+    <chart-viewer
+      id="chartViewer"
+      chart="{{record.payload}}"
+      activeRow="{{progressRow}}"
+      showRowGuide="{{showRowGuide}}"
+      heightRpx="780"
+      bind:celltap="onCellTap"
+      bind:guidechange="onGuideChange"
+    />
+  </view>
+
+  <!-- 编织提词器 & 单手大触控步进器 -->
+  <view class="card guide-card">
+    <view class="guide-head">
+      <view class="guide-row-wrap">
+        <text class="guide-row-prefix">ROW</text>
+        <text class="guide-row-big num-tabular">{{progressRow}}</text>
+        <text class="guide-row-total num-tabular">/ {{record.rows}} 行</text>
+      </view>
+      <view class="guide-dir">{{currentRowInfo.dirHint}}</view>
+    </view>
+
+    <view class="guide-progress">
+      <view class="guide-progress-fill" style="width: {{(progressRow / record.rows) * 100}}%;"></view>
+    </view>
+
+    <view class="guide-text">{{currentRowInfo.text || '轻点图解任意行，或用下方按钮推进进度'}}</view>
+
+    <view class="step-controls">
+      <button class="btn-ghost step-prev" bindtap="onPrevRow" disabled="{{progressRow <= 1}}">
+        ← 上一行
+      </button>
+      <button class="btn-primary step-next" bindtap="onNextRow">
+        {{progressRow >= record.rows ? '✓ 已到顶行 · 点此重来' : '完成本行 · 下一行 →'}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="page-wrap" wx:else>
+  <view class="card empty-state">
+    <text>未找到对应的图解数据，请返回重新打开</text>
+  </view>
+</view>

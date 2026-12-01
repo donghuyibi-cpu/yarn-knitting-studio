@@ -1,0 +1,9 @@
+{
+  "name": "saveChart",
+  "version": "1.0.0",
+  "description": "保存或更新棒针图解到云数据库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

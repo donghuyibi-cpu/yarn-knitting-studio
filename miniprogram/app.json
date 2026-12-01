@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/colorwork/index",
+    "pages/pattern/index",
+    "pages/library/index",
+    "pages/viewer/index"
+  ],
+  "window": {
+    "backgroundColor": "#F4F7FA",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F4F7FA",
+    "navigationBarTitleText": "织图工坊 · 棒针图解",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8E9CAD",
+    "selectedColor": "#3E5C76",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/colorwork/index",
+        "text": "提花生成",
+        "iconPath": "images/tab-colorwork.png",
+        "selectedIconPath": "images/tab-colorwork-active.png"
+      },
+      {
+        "pagePath": "pages/pattern/index",
+        "text": "花样排布",
+        "iconPath": "images/tab-pattern.png",
+        "selectedIconPath": "images/tab-pattern-active.png"
+      },
+      {
+        "pagePath": "pages/library/index",
+        "text": "我的图解",
+        "iconPath": "images/tab-library.png",
+        "selectedIconPath": "images/tab-library-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

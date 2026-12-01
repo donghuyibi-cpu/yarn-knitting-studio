@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "提花图解生成",
+  "usingComponents": {
+    "chart-viewer": "/components/chart-viewer/index"
+  }
+}

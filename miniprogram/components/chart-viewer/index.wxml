@@ -1,0 +1,44 @@
+<view class="viewer-shell">
+  <view class="viewer-toolbar">
+    <view class="tool-left">
+      <view class="tool-chip {{realProportion ? 'active' : ''}}" bindtap="toggleProportion">
+        {{realProportion ? '真实针密比例' : '1:1 方格'}}
+      </view>
+      <view
+        wx:if="{{chart && chart.type === 'colorwork'}}"
+        class="tool-chip {{showSymbols ? 'active' : ''}}"
+        bindtap="toggleSymbols"
+      >
+        {{showSymbols ? '显示符号' : '纯色块'}}
+      </view>
+      <view class="tool-chip {{showRowGuide ? 'active' : ''}}" bindtap="toggleRowGuide">
+        {{showRowGuide ? '读图尺开' : '读图尺'}}
+      </view>
+    </view>
+    <view class="tool-right">
+      <view class="zoom-btn" bindtap="zoomOut">－</view>
+      <view class="zoom-btn" bindtap="resetView">复位</view>
+      <view class="zoom-btn" bindtap="zoomIn">＋</view>
+    </view>
+  </view>
+
+  <view class="canvas-stage" style="height: {{heightRpx}}rpx;">
+    <canvas
+      id="chartCanvas"
+      type="2d"
+      class="chart-canvas"
+      disable-scroll="true"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    />
+    <view wx:if="{{!chart}}" class="empty-stage">
+      <text>生成后将在这里展示可缩放交互图解</text>
+    </view>
+  </view>
+
+  <view class="viewer-hint" wx:if="{{chart}}">
+    <text wx:if="{{editable}}">单指拖拽 · 双指缩放 · 点选格子可手动改色</text>
+    <text wx:else>单指拖拽 · 双指缩放 · 点击任意行可切换读图进度</text>
+  </view>
+</view>

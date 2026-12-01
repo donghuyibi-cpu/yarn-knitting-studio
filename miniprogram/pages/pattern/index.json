@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "棒针花样排布生成",
+  "usingComponents": {
+    "chart-viewer": "/components/chart-viewer/index"
+  }
+}

@@ -1,0 +1,84 @@
+.viewer-shell {
+  width: 100%;
+}
+
+.viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  flex-wrap: wrap;
+}
+
+.tool-left,
+.tool-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.tool-chip {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #EAEFF5;
+  color: #526277;
+  border: 1rpx solid #DDE5EE;
+}
+
+.tool-chip.active {
+  background: #E9F0F6;
+  color: #2D455B;
+  border-color: rgba(62, 92, 118, 0.45);
+  font-weight: 600;
+}
+
+.tool-right {
+  background: #EAEFF5;
+  padding: 4rpx;
+  border-radius: 999rpx;
+  gap: 4rpx;
+}
+
+.zoom-btn {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #FFFFFF;
+  color: #1E293B;
+  box-shadow: 0 1rpx 4rpx rgba(30, 41, 59, 0.06);
+}
+
+.canvas-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 22rpx;
+  overflow: hidden;
+  border: 1rpx solid #DDE5EE;
+  background: #F4F7FA;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.empty-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9D968F;
+  font-size: 25rpx;
+}
+
+.viewer-hint {
+  margin-top: 12rpx;
+  font-size: 21rpx;
+  color: #9D968F;
+  text-align: center;
+}

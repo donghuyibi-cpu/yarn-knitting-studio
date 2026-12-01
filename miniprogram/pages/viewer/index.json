@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "读图与编织追踪",
+  "usingComponents": {
+    "chart-viewer": "/components/chart-viewer/index"
+  }
+}

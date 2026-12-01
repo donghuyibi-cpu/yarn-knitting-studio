@@ -1,0 +1,299 @@
+<view class="page-wrap">
+  <!-- 日系杂志风 Hero 封头 -->
+  <view class="hero-banner">
+    <view class="hero-left">
+      <view class="hero-kicker">STITCH PATTERNS</view>
+      <view class="hero-title">棒针花样排布</view>
+      <view class="hero-sub">麻花与镂空自由组合 · 自动生成符号图解与口诀</view>
+    </view>
+    <view class="hero-right">
+      <view class="pattern-emblem">
+        <text class="pe-sym">|</text>
+        <text class="pe-sym accent">○</text>
+        <text class="pe-sym accent">╱</text>
+        <text class="pe-sym">╲</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 灵感预设方案 -->
+  <view class="card">
+    <view class="section-header">
+      <view>
+        <view class="section-title">灵感预设方案</view>
+        <view class="section-sub">轻点一键填入参数并排布预览</view>
+      </view>
+    </view>
+    <scroll-view scroll-x="true" class="preset-scroll">
+      <view class="preset-row">
+        <view
+          wx:for="{{presets}}"
+          wx:key="id"
+          class="preset-card {{activePresetId === item.id ? 'active' : ''}}"
+          bindtap="onApplyPreset"
+          data-id="{{item.id}}"
+        >
+          <view class="preset-top">
+            <view class="preset-name">{{item.name}}</view>
+            <view class="preset-tag num-tabular">{{item.totalStitches}}×{{item.totalRows}}</view>
+          </view>
+          <view class="preset-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 01. 核心参数设置 -->
+  <view class="card">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-num">01</view>
+        <view>
+          <view class="section-title">织片规格与排布</view>
+          <view class="section-sub">设定总针数、总行数与编织方式</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-grid mb-18">
+      <view class="field">
+        <text class="field-label">总针数（6～140）</text>
+        <view class="input-box">
+          <input class="input-inner" type="number" value="{{totalStitches}}" bindinput="onInputField" data-key="totalStitches" />
+          <text class="input-unit">针</text>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">总行数（4～180）</text>
+        <view class="input-box">
+          <input class="input-inner" type="number" value="{{totalRows}}" bindinput="onInputField" data-key="totalRows" />
+          <text class="input-unit">行</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-grid">
+      <view class="field">
+        <text class="field-label">排布方式</text>
+        <view class="segmented">
+          <view class="seg-item {{layoutMode === 'center' ? 'active' : ''}}" bindtap="onSetParam" data-key="layoutMode" data-val="center">居中对称</view>
+          <view class="seg-item {{layoutMode === 'repeat' ? 'active' : ''}}" bindtap="onSetParam" data-key="layoutMode" data-val="repeat">循环平铺</view>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">编织方式</text>
+        <view class="segmented">
+          <view class="seg-item {{knittingMode === 'flat' ? 'active' : ''}}" bindtap="onSetParam" data-key="knittingMode" data-val="flat">片织</view>
+          <view class="seg-item {{knittingMode === 'round' ? 'active' : ''}}" bindtap="onSetParam" data-key="knittingMode" data-val="round">圈织</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 可折叠细节参数 -->
+    <view class="collapse-bar" bindtap="toggleDetailParams">
+      <view class="collapse-left">
+        <view class="collapse-title">间隔、边针与起边底边</view>
+        <view class="collapse-summary num-tabular">
+          间隔{{gapStitches || 0}}针 · {{knittingMode === 'flat' ? ('边针' + (selvedgeStitches || 0) + '针') : '圈织无边针'}} · {{bottomBorderRows > 0 ? (bottomBorderRows + '行底边') : '无底边'}}
+        </view>
+      </view>
+      <text class="collapse-arrow">{{showDetailParams ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+
+    <view wx:if="{{showDetailParams}}" class="collapse-body">
+      <view class="form-grid mb-18">
+        <view class="field">
+          <text class="field-label">花样间隔</text>
+          <view class="input-box">
+            <input class="input-inner" type="number" value="{{gapStitches}}" bindinput="onInputField" data-key="gapStitches" />
+            <text class="input-unit">针</text>
+          </view>
+        </view>
+        <view class="field" wx:if="{{knittingMode === 'flat'}}">
+          <text class="field-label">左右边针（单侧）</text>
+          <view class="input-box">
+            <input class="input-inner" type="number" value="{{selvedgeStitches}}" bindinput="onInputField" data-key="selvedgeStitches" />
+            <text class="input-unit">针</text>
+          </view>
+        </view>
+        <view class="field" wx:else>
+          <text class="field-label">圈织无边针</text>
+          <view class="field-readonly">自动设为 0 针</view>
+        </view>
+      </view>
+
+      <view class="sub-label">两侧留白填充针法</view>
+      <view class="pill-group mb-18">
+        <view
+          wx:for="{{paddingOptions}}"
+          wx:key="id"
+          class="pill {{paddingStitch === item.id ? 'active' : ''}}"
+          bindtap="onSetParam"
+          data-key="paddingStitch"
+          data-val="{{item.id}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+
+      <view class="sub-label">起边底边（底部罗纹 / 搓板边）</view>
+      <view class="pill-group">
+        <view
+          wx:for="{{borderRowOptions}}"
+          wx:key="*this"
+          class="pill num-tabular {{bottomBorderRows === item ? 'active' : ''}}"
+          bindtap="onPickBorderRows"
+          data-rows="{{item}}"
+        >
+          {{item === 0 ? '无底边' : item + ' 行'}}
+        </view>
+      </view>
+      <view class="pill-group mt-12" wx:if="{{bottomBorderRows > 0}}">
+        <view
+          wx:for="{{borderMotifOptions}}"
+          wx:key="id"
+          class="pill {{bottomBorderMotifId === item.id ? 'active' : ''}}"
+          bindtap="onSetParam"
+          data-key="bottomBorderMotifId"
+          data-val="{{item.id}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 02. 花样组合器 -->
+  <view class="card">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-num">02</view>
+        <view>
+          <view class="section-title">组合花样序列</view>
+          <view class="section-sub num-tabular">从左到右排列 · 单元宽 {{comboUnitWidth}} 针</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{selectedItems.length > 0}}" class="selected-list mb-18">
+      <view class="selected-item" wx:for="{{selectedItems}}" wx:key="uid">
+        <view class="seq-badge num-tabular">{{index + 1}}</view>
+        <view class="selected-main">
+          <view class="selected-name">{{item.name}}</view>
+          <view class="selected-meta num-tabular">{{item.width}}针 × {{item.height}}行</view>
+        </view>
+        <view class="selected-ctrl">
+          <view class="ctrl-group">
+            <view class="mini-btn" bindtap="onMoveItem" data-idx="{{index}}" data-dir="-1">↑</view>
+            <view class="mini-btn" bindtap="onMoveItem" data-idx="{{index}}" data-dir="1">↓</view>
+          </view>
+          <view class="ctrl-group">
+            <view class="mini-btn" bindtap="onChangeRepeat" data-idx="{{index}}" data-delta="-1">－</view>
+            <text class="repeat-num num-tabular">×{{item.repeat}}</text>
+            <view class="mini-btn" bindtap="onChangeRepeat" data-idx="{{index}}" data-delta="1">＋</view>
+          </view>
+          <view class="mini-btn danger" bindtap="onRemoveItem" data-idx="{{index}}">✕</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="notice-warn mb-18">
+      当前尚未加入花样，请轻点下方花样库卡片添加。
+    </view>
+
+    <view class="pill-group mb-14">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="pill {{activeCategory === item.id ? 'active' : ''}}"
+        bindtap="onCategoryChange"
+        data-id="{{item.id}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view class="motif-grid">
+      <view class="motif-card" wx:for="{{filteredMotifs}}" wx:key="id" bindtap="onAddMotif" data-id="{{item.id}}">
+        <view class="motif-head">
+          <view class="motif-info">
+            <view class="motif-name">{{item.name}}</view>
+            <view class="motif-size num-tabular">{{item.width}}针 × {{item.height}}行</view>
+          </view>
+          <!-- 细格线针法小样 -->
+          <view class="motif-preview" wx:if="{{item.previewRows.length > 0}}">
+            <view class="motif-preview-row" wx:for="{{item.previewRows}}" wx:for-item="pRow" wx:key="index">
+              <text
+                wx:for="{{pRow}}"
+                wx:for-item="cell"
+                wx:key="index"
+                class="motif-preview-cell {{cell.isSpecial ? 'special' : ''}}"
+              >{{cell.sym}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="motif-desc">{{item.desc}}</view>
+        <view class="motif-footer">
+          <view class="motif-add-btn">＋</view>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary mt-20" bindtap="onGenerate">生成棒针符号图解</button>
+  </view>
+
+  <!-- 03. 结果预览区 -->
+  <view class="card" wx:if="{{chart}}">
+    <view class="section-header">
+      <view class="section-title-row">
+        <view class="section-num">03</view>
+        <view>
+          <view class="section-title">棒针符号图解</view>
+          <view class="section-sub num-tabular">{{chart.cols}}针 × {{chart.rows}}行 · 约 {{chart.widthCm}}×{{chart.heightCm}}cm</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="notice-sage mb-14">{{chart.layoutSummary}}</view>
+    <view wx:if="{{chart.warnings.length > 0}}" class="notice-warn mb-14">
+      <view wx:for="{{chart.warnings}}" wx:key="*this">⚠️ {{item}}</view>
+    </view>
+
+    <chart-viewer chart="{{chart}}" />
+
+    <!-- 符号图例 -->
+    <view class="sub-label mt-18">本图涉及符号图例</view>
+    <view class="legend-grid">
+      <view class="legend-chip" wx:for="{{chart.legend}}" wx:key="code">
+        <text class="legend-sym">{{item.symbol}}</text>
+        <text class="legend-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 逐行中文文字说明 -->
+    <view class="collapse-bar mt-20" bindtap="toggleInstructions">
+      <view class="collapse-left">
+        <view class="collapse-title">逐行编织文字说明</view>
+        <view class="collapse-summary num-tabular">共 {{chart.rows}} 行正反面完整口诀</view>
+      </view>
+      <text class="collapse-arrow">{{showInstructions ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view wx:if="{{showInstructions}}" class="inst-list">
+      <view class="inst-row" wx:for="{{chart.rowInstructions}}" wx:key="rowNumber">
+        <view class="inst-head">
+          <text class="inst-num num-tabular">第 {{item.rowNumber}} 行</text>
+          <text class="inst-dir">{{item.dirHint}}</text>
+        </view>
+        <view class="inst-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <view class="mt-20">
+      <input class="field-input" value="{{chartTitle}}" bindinput="onTitleInput" placeholder="输入图解名称" />
+    </view>
+    <view class="action-bar mt-16">
+      <button class="btn-secondary flex-1" bindtap="onSaveChart">存图解库</button>
+      <button class="btn-ghost flex-1" bindtap="onExportAlbum">导出长图</button>
+      <button class="btn-primary flex-1" bindtap="onOpenViewer">去读图</button>
+    </view>
+  </view>
+</view>

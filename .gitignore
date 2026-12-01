@@ -1,0 +1,17 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencies
+node_modules/
+miniprogram_npm/
+
+# WeChat DevTools local private settings
+project.private.config.json
+
+# Local overrides / logs
+*.log
+*.local.js
+*.local.json

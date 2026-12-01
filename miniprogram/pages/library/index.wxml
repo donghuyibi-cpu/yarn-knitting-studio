@@ -1,0 +1,95 @@
+<view class="page-wrap">
+  <!-- 日系杂志风 Hero 封头 + 同步胶囊 -->
+  <view class="hero-banner">
+    <view class="hero-left">
+      <view class="hero-kicker">KNITTING ARCHIVE</view>
+      <view class="hero-title">我的编织图解</view>
+      <view class="hero-sub">随时接续当前织行 · 云端与本地双备份</view>
+    </view>
+    <view class="hero-right">
+      <view class="sync-pill {{syncMode === 'cloud' ? 'cloud' : 'local'}}" bindtap="onShowSyncTip">
+        <text class="sync-dot"></text>
+        <text>{{syncMode === 'cloud' ? '云端' : '本地'}}</text>
+        <text class="sync-refresh" catchtap="onRefresh">↻</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选分段控制器 -->
+  <view class="segmented mb-20">
+    <view class="seg-item {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">全部图解</view>
+    <view class="seg-item {{filterType === 'colorwork' ? 'active' : ''}}" bindtap="onFilterChange" data-type="colorwork">提花图解</view>
+    <view class="seg-item {{filterType === 'pattern' ? 'active' : ''}}" bindtap="onFilterChange" data-type="pattern">花样图解</view>
+  </view>
+
+  <!-- 图解列表 -->
+  <view wx:if="{{list.length > 0}}" class="chart-list">
+    <view class="card chart-item" wx:for="{{list}}" wx:key="id" bindtap="onOpenChart" data-id="{{item.id}}">
+      <view class="item-body">
+        <!-- 左侧带相框质感的微型预览 -->
+        <view class="thumb-frame">
+          <view class="thumb-box {{item.type === 'colorwork' ? 'is-colorwork' : 'is-pattern'}}">
+            <view wx:if="{{item.preview.kind === 'colorwork' && item.preview.miniGrid.length > 0}}" class="mini-grid">
+              <view class="mini-grid-row" wx:for="{{item.preview.miniGrid}}" wx:for-item="gRow" wx:key="index">
+                <view class="mini-grid-cell" wx:for="{{gRow}}" wx:for-item="hex" wx:key="index" style="background: {{hex}};"></view>
+              </view>
+            </view>
+            <view wx:elif="{{item.preview.kind === 'pattern'}}" class="mini-symbols">
+              <text class="mini-sym" wx:for="{{item.preview.miniSymbols}}" wx:for-item="sym" wx:key="index">{{sym}}</text>
+              <text wx:if="{{item.preview.miniSymbols.length === 0}}" class="mini-sym">┼</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 右侧信息与进度 -->
+        <view class="item-content">
+          <view class="item-top">
+            <view class="item-badges">
+              <view class="badge {{item.type === 'colorwork' ? 'badge-brand' : 'badge-sage'}}">{{item.type === 'colorwork' ? '提花' : '花样'}}</view>
+              <view class="badge badge-muted">{{item.knittingMode === 'round' ? '圈织' : '片织'}}</view>
+            </view>
+            <text class="sync-tag">{{item.syncStatus === 'synced' ? '☁ 已同步' : '本地'}}</text>
+          </view>
+
+          <view class="item-title">{{item.title}}</view>
+
+          <view class="item-meta num-tabular">
+            <text>{{item.cols}}针 × {{item.rows}}行</text>
+            <text class="meta-progress">第 {{item.progressRow || 1}}/{{item.rows}} 行 · {{item.progressPercent}}%</text>
+          </view>
+
+          <view class="progress-track">
+            <view class="progress-fill" style="width: {{item.progressPercent}}%;"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="item-actions">
+        <view class="item-time num-tabular">{{item.updatedLabel}}</view>
+        <view class="action-btns">
+          <view class="text-btn danger" catchtap="onDeleteChart" data-idx="{{index}}">删除</view>
+          <view class="go-btn">开始读图 →</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="card empty-box">
+    <view class="empty-illustration">
+      <view class="ei-book">
+        <view class="ei-spine"></view>
+        <view class="ei-lines">
+          <view class="ei-line l1"></view>
+          <view class="ei-line l2"></view>
+          <view class="ei-line l3"></view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-title">还没有保存的棒针图解</view>
+    <view class="empty-desc">去「提花生成」上传图片，或在「花样排布」组合花样生成你的第一张图解吧</view>
+    <view class="empty-btns">
+      <button class="btn-secondary flex-1" bindtap="goColorwork">去生成提花</button>
+      <button class="btn-primary flex-1" bindtap="goPattern">去排布花样</button>
+    </view>
+  </view>
+</view>
